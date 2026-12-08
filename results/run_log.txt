@@ -1,0 +1,49 @@
+# Запуск 2026-12-08T17:35:02+00:00, Python 3.13.18
+$ python -m unittest discover -s tests -v
+test_accuracy_on_test_set (test_classifier.ClassifierTests.test_accuracy_on_test_set) ... ok
+test_bad_arguments (test_classifier.ClassifierTests.test_bad_arguments) ... ok
+test_cli (test_classifier.ClassifierTests.test_cli) ... ok
+test_confidence_range (test_classifier.ClassifierTests.test_confidence_range) ... ok
+test_examples (test_classifier.ClassifierTests.test_examples) ... ok
+test_float64_matches_baseline_exactly (test_classifier.ClassifierTests.test_float64_matches_baseline_exactly) ... ok
+test_repeat_runs_stable (test_classifier.ClassifierTests.test_repeat_runs_stable) ... ok
+test_three_categories_in_data (test_classifier.ClassifierTests.test_three_categories_in_data) ... ok
+test_tokenize_rejects_non_string (test_classifier.ClassifierTests.test_tokenize_rejects_non_string) ... ok
+test_tokenize_russian_and_yo (test_classifier.ClassifierTests.test_tokenize_russian_and_yo) ... ok
+test_torch_backend_if_available (test_classifier.ClassifierTests.test_torch_backend_if_available) ... ok
+test_training_is_deterministic (test_classifier.ClassifierTests.test_training_is_deterministic) ... ok
+test_unknown_and_empty (test_classifier.ClassifierTests.test_unknown_and_empty) ... ok
+test_versions_agree (test_classifier.ClassifierTests.test_versions_agree) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.614s
+
+OK
+
+$ python main.py "Хочу научиться программировать на Python"
+Категория: Программирование (уверенность 99%)
+$ python main.py --version baseline "Курс английского для школьника"
+Категория: Иностранные языки (уверенность 93%)
+$ python main.py "Хочу рисовать логотипы в Figma"
+Категория: Дизайн (уверенность 96%)
+$ python main.py "купить велосипед"
+Категория: Не определено (нет знакомых слов, нужна ручная обработка)
+$ python main.py --version gpu "Дизайн логотипов"
+Версия gpu недоступна: GPU NOT TESTED: CUDA-совместимая видеокарта не найдена
+
+$ nvidia-smi
+/bin/bash: line 2: nvidia-smi: command not found
+$ python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+2.15.0+cu132 False
+
+$ python benchmark.py --n 20000 --repeats 5 --json results/benchmark.json
+Дата: 2026-12-08T17:35:09  Python 3.13.18  Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39
+Процессор: x86_64, ядер: 4; PyTorch: 2.15.0+cu132
+Заявок: 20000, повторов: 5, словарь: 129 признаков, обучение: 0.0141 с
+GPU: GPU NOT TESTED: CUDA-совместимая видеокарта не найдена
+Вариант                      медиана,с     σ,с  заявок/с память,МБ  точн.   совп. стаб.  ускор.
+baseline                        0.5928  0.1004     33738      1.58 91.67% 100.00%  True     1.0
+optimized_numpy_batch1          0.5472  0.1914     36547      1.59 91.67% 100.00%  True    1.08
+optimized_numpy_batch64         0.1529  0.0086    130792      1.65 91.67% 100.00%  True    3.88
+optimized_numpy_batch1024       0.1331  0.0116    150242      2.62 91.67% 100.00%  True    4.45
+torch_cpu_batch1024             0.1065  0.0034    187751         - 91.67% 100.00%  True    5.57

@@ -1,0 +1,22 @@
+# 2026-12-08T17:37:14+00:00
+$ python -c "import cProfile; from benchmark import make_requests; from classifier import *; m=train(*load_dataset()); r=make_requests(20000); c=OptimizedClassifier(m); cProfile.run(\"c.predict(r)\", sort=\"tottime\")"
+         519535 function calls in 0.262 seconds
+
+   Ordered by: internal time
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+    20000    0.061    0.000    0.123    0.000 common.py:22(tokenize)
+       20    0.056    0.003    0.235    0.012 optimized.py:41(_vectorize)
+    20000    0.032    0.000    0.032    0.000 {method 'findall' of 're.Pattern' objects}
+   173152    0.023    0.000    0.023    0.000 {method 'append' of 'list' objects}
+       20    0.018    0.001    0.018    0.001 {method 'at' of 'numpy.ufunc' objects}
+    97894    0.017    0.000    0.017    0.000 {method 'get' of 'dict' objects}
+        1    0.017    0.017    0.261    0.261 optimized.py:67(predict)
+   148145    0.015    0.000    0.015    0.000 {built-in method builtins.len}
+    20000    0.009    0.000    0.009    0.000 {method 'lower' of 'str' objects}
+    20000    0.004    0.000    0.004    0.000 {method 'replace' of 'str' objects}
+       80    0.004    0.000    0.004    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+
+# Пиковая память оптимизированной версии (tracemalloc), 20000 заявок, batch 1024
+float32 2.73 МБ
+float64 3.63 МБ

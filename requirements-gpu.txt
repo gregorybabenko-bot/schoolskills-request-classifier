@@ -1,0 +1,4 @@
+numpy
+# Для замера на видеокарте NVIDIA: PyTorch с поддержкой CUDA.
+# Команду установки под свою версию CUDA возьмите на https://pytorch.org/get-started/locally/
+torch
